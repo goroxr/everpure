@@ -1,0 +1,80 @@
+{
+  "_comment": "Template for a Pure Fusion preset intended for Test Drive usage.",
+  "context": {
+    "name": "flasharray1"
+  },
+  "id": "00000000-0000-0000-0000-000000000000",
+  "name": "preset-template",
+  "description": "Template preset for Test Drive",
+  "revision": 1,
+  "workload_type": "Generic",
+  "parameters": [
+    {
+      "name": "department_id",
+      "type": "string",
+      "metadata": {
+        "description": "Please enter your department ID"
+      },
+      "constraints": {
+        "string": {
+          "allowed_values": [
+            "Sales",
+            "Marketing"
+          ]
+        }
+      }
+    }
+  ],
+  "workload_tags": [
+    {
+      "key": "deptID",
+      "value": "01234",
+      "copyable": true,
+      "namespace": "default"
+    }
+  ],
+  "placement_configurations": [
+    {
+      "name": "default-placement",
+      "storage_class": {
+        "name": "flasharray-c",
+        "id": "",
+        "resource_type": "storage-classes"
+      },
+      "qos_configurations": [
+        "default-qos"
+      ]
+    }
+  ],
+  "volume_configurations": [
+    {
+      "name": "datavol",
+      "count": "2",
+      "provisioned_size": "10737418240",
+      "placement_configurations": [
+        "default-placement"
+      ],
+      "snapshot_configurations": [
+        "hourly-retain-1-day"
+      ]
+    }
+  ],
+  "snapshot_configurations": [
+    {
+      "name": "hourly-retain-1-day",
+      "rules": [
+        {
+          "every": "3600000",
+          "keep_for": "86400000"
+        }
+      ]
+    }
+  ],
+  "qos_configurations": [
+    {
+      "name": "default-qos",
+      "iops_limit": "5000",
+      "bandwidth_limit": "104857600"
+    }
+  ]
+}
